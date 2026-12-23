@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunnie Handmade｜金色蝴蝶結吉祥寶石吊飾・輕奢晶石手鍊</title>
+  <meta name="description" content="Sunnie Handmade 結合暖陽日常生活感與極簡當代美學，以雙層鏤空金色蝴蝶結、11 顆透亮彩寶與「吉祥」浮雕吊牌打造日常輕奢飾品。" />
+  <meta property="og:title" content="Sunnie Handmade｜輕奢晶石飾品一頁式商店" />
+  <meta property="og:description" content="把一份溫柔的「吉祥」，掛在日常隨行的風景裡。支援款式切換、購物車抽屜與燈箱預覽。" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #C8A464;
+      --ivory: #F7F4EF;
+      --stone: #EAE3D9;
+      --linen: #C9BFA9;
+      --berry: #7D3D4E;
+      --ink: #2C2621;
+      --muted: #6C6258;
+      --card: #FFFFFF;
+      --border: rgba(44, 38, 33, 0.12);
+      --radius: 18px;
+      --shadow: 0 14px 36px rgba(44, 38, 33, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", sans-serif;
+      color: var(--ink);
+      background: var(--ivory);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand-logo {
+      font-family: "Noto Serif TC", serif;
+      letter-spacing: 0.03em;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(247, 244, 239, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.92rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .cart-btn {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--ivory);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    section { padding: 72px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--berry);
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero { padding-top: 44px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      line-height: 1.22;
+      margin: 10px 0 14px;
+    }
+    .hero p { color: var(--muted); margin: 0 0 24px; }
+    .variant-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--ink);
+      color: var(--ivory);
+      border-color: var(--ink);
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      background: var(--berry);
+      color: #fff;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .hero-media {
+      background: var(--stone);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 16 / 9;
+      cursor: zoom-in;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .card-body { padding: 20px; }
+    .thumb {
+      aspect-ratio: 16 / 9;
+      background: var(--stone);
+      cursor: zoom-in;
+    }
+    .thumb.square { aspect-ratio: 1 / 1; background: #fff; padding: 16px; }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb.square img { object-fit: contain; }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .add-btn {
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--ink); color: #fff; }
+
+    /* Spec & FAQ */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .spec-table th, .spec-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    .spec-table th { width: 28%; color: var(--muted); background: rgba(234, 227, 217, 0.45); }
+    details.faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    details.faq-item p { color: var(--muted); margin: 10px 0 0; }
+
+    /* Drawer & Lightbox */
+    .drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+    .drawer.open { display: flex; }
+    .drawer-panel {
+      width: min(400px, 100%);
+      background: var(--ivory);
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cart-items { flex: 1; overflow: auto; margin: 16px 0; }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 70;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 86vh; border-radius: 12px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 54px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-logo" href="#top"><span class="brand-dot"></span>Sunnie Handmade</a>
+      <nav class="nav-links">
+        <a href="#collection">系列選品</a>
+        <a href="#scenes">情境攝影</a>
+        <a href="#specs">商品規格</a>
+        <a href="#faq">常見問題</a>
+      </nav>
+      <button class="cart-btn" id="openCartBtn">購物袋 (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Sunlit Minimalist · 暖陽日常 × 極簡當代</div>
+          <h1 id="heroTitle">把一份溫柔的「吉祥」，掛在日常隨行的風景裡</h1>
+          <p id="heroDesc">雙層鏤空金色蝴蝶結搭配 11 顆透亮彩寶與「吉祥」浮雕吊牌，保留天然礦石紋理與克制留白，適合通勤包袋與節慶送禮。</p>
+          <div class="variant-pills" id="variantPills">
+            <button class="pill active" data-img="./assets/scene-levitation-1.jpg" data-name="金色蝴蝶結吉祥寶石吊飾" data-price="1280">吉祥吊飾</button>
+            <button class="pill" data-img="./assets/bracelet-pastel.png" data-name="粉彩寶石蝴蝶手鍊" data-price="1480">粉彩手鍊</button>
+            <button class="pill" data-img="./assets/bracelet-sparkle.png" data-name="璀璨蝶舞寶石手鍊" data-price="1580">璀璨蝶舞手鍊</button>
+            <button class="pill" data-img="./assets/scene-ab-lifestyle.jpg" data-name="日常情境組合" data-price="2680">情境組合</button>
+          </div>
+          <div class="cta-row">
+            <button class="btn-primary" id="heroAddBtn">加入購物袋 · NT$1,280</button>
+            <a class="btn-secondary" href="#specs">查看完整規格</a>
+          </div>
+        </div>
+        <div class="hero-media" id="heroMedia">
+          <img id="heroImg" src="./assets/scene-levitation-1.jpg" alt="Sunnie Handmade 金色蝴蝶結吉祥寶石吊飾商業攝影" />
+        </div>
+      </div>
+    </section>
+
+    <section id="collection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Curated Collection</div>
+            <h2>系列商品與實拍參考</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="thumb square"><img src="./assets/product-charm.png" alt="金色蝴蝶結招財寶石吊飾" /></div>
+            <div class="card-body">
+              <h3>金色蝴蝶結吉祥寶石吊飾</h3>
+              <p>雙層鏤空愛心蝴蝶結、旋轉扣環、「吉祥」吊牌與 11 顆交錯彩寶。</p>
+              <div class="price-row">
+                <strong>NT$1,280</strong>
+                <button class="add-btn" data-name="金色蝴蝶結吉祥寶石吊飾" data-price="1280">加入購物袋</button>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb square"><img src="./assets/bracelet-pastel.png" alt="粉彩寶石蝴蝶手鍊" /></div>
+            <div class="card-body">
+              <h3>粉彩寶石蝴蝶手鍊</h3>
+              <p>銀色鑲鑽蝴蝶隔飾搭配粉、白、綠、冰藍漸層晶石與雕花花托。</p>
+              <div class="price-row">
+                <strong>NT$1,480</strong>
+                <button class="add-btn" data-name="粉彩寶石蝴蝶手鍊" data-price="1480">加入購物袋</button>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb square"><img src="./assets/bracelet-sparkle.png" alt="璀璨蝶舞寶石手鍊" /></div>
+            <div class="card-body">
+              <h3>璀璨蝶舞寶石手鍊</h3>
+              <p>金色鑲鑽蝴蝶與南瓜紋隔珠，結合奶白、翠綠與帶點草莓晶圓珠。</p>
+              <div class="price-row">
+                <strong>NT$1,580</strong>
+                <button class="add-btn" data-name="璀璨蝶舞寶石手鍊" data-price="1580">加入購物袋</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="scenes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Editorial Scenes</div>
+            <h2>商業攝影與日常情境</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="thumb"><img src="./assets/scene-ab-lifestyle.jpg" alt="A+B 靜謐日光高訂感情境圖" /></div>
+            <div class="card-body">
+              <h3>靜謐日光高訂感 (A+B)</h3>
+              <p>洞石與亞麻材質搭配晨光漫射，呈現多款飾品疊戴與隨行質感。</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"><img src="./assets/scene-levitation-1.jpg" alt="溫暖精緻懸浮形象圖一" /></div>
+            <div class="card-body">
+              <h3>溫暖精緻風 · 拱形展台</h3>
+              <p>非對稱構圖與柔和側光，突顯寶石冰裂紋理與金屬反光。</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"><img src="./assets/scene-levitation-2.jpg" alt="溫暖精緻懸浮形象圖二" /></div>
+            <div class="card-body">
+              <h3>溫暖精緻風 · 留白版位</h3>
+              <p>強化單品視覺焦點，適合電商橫幅、廣告投放與送禮專區。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="specs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Specifications</div>
+            <h2>商品規格表</h2>
+          </div>
+        </div>
+        <table class="spec-table">
+          <tr><th>品牌名稱</th><td>Sunnie Handmade</td></tr>
+          <tr><th>主力款式</th><td>金色蝴蝶結「吉祥」寶石吊飾（高寬比約 1.1:1）</td></tr>
+          <tr><th>串珠配置</th><td>共 11 顆圓珠（黃 3、紫紅 4、透明白 4；實際珠徑與鑑定證書待確認）</td></tr>
+          <tr><th>金屬結構</th><td>雙層鏤空蝴蝶結扣頭、旋轉金屬環、雙線圈、「吉祥」橢圓浮雕牌</td></tr>
+          <tr><th>實景參考組</th><td>含三條裝綜合寶石手鍊參考圖（<code>assets/bracelets-trio.jpg</code>）</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">FAQ</div>
+            <h2>常見問題</h2>
+          </div>
+        </div>
+        <details class="faq-item" open>
+          <summary>天然晶石的冰裂紋與色澤會與照片完全一致嗎？</summary>
+          <p>每顆圓珠皆具自然透光感與內含物分布，光影與紋理略有差異屬正常特徵。</p>
+        </details>
+        <details class="faq-item">
+          <summary>日常配戴與保養有什麼建議？</summary>
+          <p>請避免接觸香水、酒精、強酸鹼清潔劑與長時間潮濕環境，使用後以乾軟布輕拭保存。</p>
+        </details>
+        <details class="faq-item">
+          <summary>是否提供禮盒包裝與出貨時程？</summary>
+          <p>包裝規格、保固條款與實際出貨天數依檔期公告為準（待確認）。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Sunnie Handmade</strong> · 暖陽日常生活感 × 極簡當代美學 · 價格與庫存為示意佔位，正式上架前請核對後台資料。
+    </div>
+  </footer>
+
+  <div class="drawer" id="cartDrawer">
+    <div class="drawer-panel">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="margin:0;">您的購物袋</h3>
+          <button class="add-btn" id="closeCartBtn">關閉</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+          <strong>合計</strong>
+          <strong id="cartTotal">NT$0</strong>
+        </div>
+        <button class="btn-primary" style="width:100%;" id="checkoutBtn">前往結帳確認</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="放大預覽" />
+  </div>
+
+  <script>
+    const state = {
+      selected: { name: "金色蝴蝶結吉祥寶石吊飾", price: 1280, img: "./assets/scene-levitation-1.jpg" },
+      cart: []
+    };
+
+    const heroImg = document.getElementById("heroImg");
+    const heroAddBtn = document.getElementById("heroAddBtn");
+    const pills = document.querySelectorAll(".pill");
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        pills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        state.selected = {
+          name: pill.dataset.name,
+          price: Number(pill.dataset.price),
+          img: pill.dataset.img
+        };
+        heroImg.src = state.selected.img;
+        heroAddBtn.textContent = `加入購物袋 · NT$${state.selected.price.toLocaleString()}`;
+      });
+    });
+
+    function addToCart(name, price) {
+      const existing = state.cart.find((item) => item.name === name);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ name, price, qty: 1 });
+      renderCart();
+      openDrawer();
+    }
+
+    function renderCart() {
+      const itemsEl = document.getElementById("cartItems");
+      const countEl = document.getElementById("cartCount");
+      const totalEl = document.getElementById("cartTotal");
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      countEl.textContent = totalQty;
+      totalEl.textContent = `NT$${totalPrice.toLocaleString()}`;
+      itemsEl.innerHTML = state.cart.length
+        ? state.cart.map((i) => `<div class="cart-row"><div><strong>${i.name}</strong><div style="color:#6c6258;font-size:0.85rem;">數量：${i.qty}</div></div><div>NT$${(i.price * i.qty).toLocaleString()}</div></div>`).join("")
+        : `<p style="color:#6c6258;">購物袋目前是空的。</p>`;
+    }
+
+    heroAddBtn.addEventListener("click", () => addToCart(state.selected.name, state.selected.price));
+    document.querySelectorAll(".add-btn[data-name]").forEach((btn) => {
+      btn.addEventListener("click", () => addToCart(btn.dataset.name, Number(btn.dataset.price)));
+    });
+
+    const drawer = document.getElementById("cartDrawer");
+    const openDrawer = () => drawer.classList.add("open");
+    const closeDrawer = () => drawer.classList.remove("open");
+    document.getElementById("openCartBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeCartBtn").addEventListener("click", closeDrawer);
+    drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!state.cart.length) {
+        alert("購物袋目前是空的，請先加入商品。");
+        return;
+      }
+      window.open("https://docs.google.com/forms/d/e/1FAIpQLSe9FH0ZBEO6QFawErF_Szcr08sa0Pq1aN7NWxInlKNsMvKW1Q/viewform?usp=publish-editor", "_blank", "noopener,noreferrer");
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    document.querySelectorAll(".hero-media img, .thumb img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add("open");
+      });
+    });
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+  </script>
+</body>
+</html>
